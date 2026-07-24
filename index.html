@@ -79,8 +79,9 @@
   #banner.crit{ background: var(--status-critical-bg); color: var(--status-critical); }
 
   #startScreen{
-    flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px; text-align:center;
+    display:none; flex:1; flex-direction:column; align-items:center; justify-content:center; gap:18px; text-align:center;
   }
+  #startScreen.show{ display:flex; }
   #startScreen p{ color: var(--text-secondary); font-size: 14px; max-width: 420px; line-height:1.5; margin:0; }
   #startBtn{
     background: var(--accent); color:#fff; border:none; border-radius: 16px;
@@ -125,7 +126,7 @@
 
   <div id="banner"></div>
 
-  <div id="startScreen">
+  <div id="startScreen" class="show">
     <div>
       <div style="font-size:15px; font-weight:700; margin-bottom:6px;">Course loaded: <span id="courseLen"></span> miles</div>
       <p>Uses this device's GPS to show progress along the official Badwater 135 route — no signal or data connection needed. Keep this device with the runner or the support vehicle following the same road.</p>
@@ -368,7 +369,7 @@ window.__COURSE_DATA__ = {"totalMiles":134.9194,"refLat":36.4,"mPerDegLat":11132
     if(ageTimer){ clearInterval(ageTimer); ageTimer = null; }
     if(wakeLock){ wakeLock.release().catch(function(){}); wakeLock = null; }
     trackView.className = '';
-    startScreen.className = '';
+    startScreen.className = 'show';
     setBanner(null);
   });
 })();
